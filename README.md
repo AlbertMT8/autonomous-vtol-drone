@@ -45,6 +45,8 @@ The flight controller keeps the drone stable. Our code on the companion computer
 
 Runs each flight as a series of explicit states: takeoff, transition, survey, return, and land. Lost link, low battery, and a failed transition each have a defined response, so the drone always has a known next step.
 
+The code for individual missions is also written in Python and runs on top of the state machine.
+
 ### Safety monitor (C++)
 
 A separate program that watches telemetry and tells the flight controller to abort when a limit is broken. It must react within a fixed time limit, which we will set and measure in testing. It is written in C++ for predictable timing, and it runs apart from the mission code so that a software failure there doesn't stop it.
